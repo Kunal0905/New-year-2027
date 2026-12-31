@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year 2027, y’all</title>
+<meta name="claude:search" content="A New Year 2027 greeting page for friends. Tap a funny name, open a gift, crack a fortune cookie, get an award and pick wishes from a star jar, with fireworks and animations.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#1d1650;--card:#2d2470;--ink:#fff6e8;--gold:#ffc83d;--pink:#ff6fa5;--teal:#4fe0c4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);color:var(--ink);font:500 17px/1.5 'Baloo 2',system-ui,sans-serif;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+main{max-width:460px;margin:auto;padding:20px}
+h1{font-size:clamp(44px,13vw,64px);line-height:1;margin:24px 0 8px;color:var(--gold);animation:pop .8s both}
+h2{margin:0 0 10px;font-size:24px}
+section{background:var(--card);border-radius:24px;padding:20px;margin:18px 0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--teal)}
+.name{display:block;width:100%;margin:10px 0;padding:12px;border-radius:40px;background:var(--pink);color:var(--sky);font-weight:800;font-size:20px;animation:pop .7s both,bob 3s ease-in-out infinite;overflow-wrap:anywhere}
+.name:nth-child(even){background:var(--teal)}
+.name.on{background:var(--gold)}
+.big{font-size:84px;line-height:1.2;display:inline-block;animation:bob 2s ease-in-out infinite}
+.out{min-height:1.5em;margin:8px 0 0}
+.show{animation:pop .5s both}
+.star{font-size:44px;color:var(--gold);padding:2px 6px;animation:twinkle 1.6s infinite alternate}
+.star:nth-child(even){animation-delay:.8s}
+.party{position:fixed;top:0;z-index:-1;opacity:.6;pointer-events:none;animation:float linear infinite}
+@keyframes float{from{transform:translateY(105vh) rotate(-20deg)}to{transform:translateY(-60px) rotate(20deg)}}
+nav button{margin:6px;padding:10px 28px;border-radius:40px;background:var(--gold);color:var(--sky);font-weight:800}
+.bye{font:italic 700 26px/1.6 'Dancing Script',cursive;color:var(--gold);margin:0 0 10px}
+.drop{position:fixed;top:0;z-index:6;font-weight:800;white-space:nowrap;pointer-events:none;opacity:.28;animation:fall linear infinite both}
+@keyframes fall{from{transform:translateY(-60px)}to{transform:translateY(105vh)}}
+@keyframes pop{from{transform:scale(.2);opacity:0}70%{transform:scale(1.1)}to{transform:scale(1);opacity:1}}
+@keyframes bob{50%{translate:0 -6px}}
+@keyframes twinkle{to{opacity:.45;transform:rotate(20deg) scale(.85)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}canvas,.party,.drop{display:none}}
+</style></head><body>
+<canvas id="c"></canvas>
+<main>
+<div id="home"><h1>Happy New Year 2027!</h1>
+<p>Tap your name 👇</p>
+<div id="names"></div></div>
+<div id="mine" hidden>
+<section><h2 id="hi"></h2><button class="big" id="gift" aria-label="Open your gift">🎁</button><p class="out" id="msg" aria-live="polite">Tap the box</p></section>
+<section><h2>Your fortune cookie</h2><button class="big" id="cookie" aria-label="Crack the cookie">🥠</button><p class="out" id="fort" aria-live="polite">Tap to crack it</p></section>
+<section><h2>Your 2027 award</h2><button class="big" id="trophy" aria-label="Reveal your award">🏆</button><p class="out" id="award" aria-live="polite">Tap to reveal</p></section>
+</div>
+<section><h2>Wish jar</h2><div id="jar"></div><p class="out" id="wish" aria-live="polite">Pick a star</p></section>
+<section><p class="bye">It was all so fun with y’all:)))<br>You turned ordinary days into ones worth smiling about.<br>Even the little moments felt special with you around.<br>Here’s to making many more memories in 2027 ✨</p><p>- By Kunal Vaswani</p></section>
+<nav id="nav" hidden><button id="back">Back</button><button id="next">Next</button></nav>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const friends=[
+['Syyyyyyyransh the singer','May your 2027 be full of hit songs and loud applause 🎤','Rockstar of the Group 🎸'],
+['Ridhima mard 😈','Stay fearless, and may 2027 be scared of you 😈','Chief Fearless Officer'],
+['Chhavii the shimla','Wishing you a cool, calm and happy 2027 🏔️','Official Hill Station of the Group'],
+['Charviii donnn','The don deserves a blockbuster year 🕶️','Supreme Don of 2027'],
+['Kunal jena coolguy 😎','Stay cool, and may 2027 match your swag 😎','Coolness Ambassador'],
+['Raghav airplane mode ✈️','May your 2027 be peaceful, happy and full of good company, even the quiet kind ✈️','Most Words Saved in a Year'],
+['Sinisha Cosisha','May every problem in your 2027 solve itself ✨','∫ Integration Champion Who Brings Everyone Together']];
+const pools=[
+['Your neighbours will request a 2027 without your high notes.','You will add extra y’s to your name. The government will not approve.','A song will get stuck in your head until March. Everyone else suffers too.','You will get a standing ovation. People were leaving anyway.'],
+['Someone will try to argue with you. Rest in peace to them.','Your death stare will be declared a weapon.','You will say “I’m not angry” and the whole room will evacuate.','Even your alarm will be scared to wake you.'],
+['You will feel cold in May and blame your Shimla branding.','A sweater will propose to you. Think carefully.','Your “5 minutes away” will be measured in mountain kilometres.','Tourists will arrive asking where the snow is.'],
+['You will make an offer nobody can refuse: splitting the bill.'],
+['Your coolness will drop the moment a lizard enters.','You will pose for 47 photos and post none.','Someone will call you cool. It will be your own reflection.','You will walk in slow motion and miss the bus.'],
+['You will say one full paragraph in 2027. Historians will gather.','Your “hmm” will be voted speech of the year.','Someone will ask if you are online. You will reply in 2028.','You will leave a party early and nobody will know you came.']];
+const wishes=['Good health all year 💪','Marks that surprise even you 📚','More money than plans 💸','Laughs till your stomach hurts 😂','Your biggest dream gets closer 🚀','Peace of mind, every day 🌸','Many more memories together 🤝'];
+[
+['You will sing one line and get invited to every party.','A talent show will call. To ask you to stop.','You will forget the lyrics and confidently sing your own.','Autotune will send you a friend request.'],
+['Mosquitoes will apologise before biting you.','You will win an argument you were not even part of.','Your “okay fine” will cause panic in three districts.','Someone will steal your snack. They were never seen again.'],
+['You will carry a jacket everywhere and lose it by February.','The fan at speed 1 will still be too much for you.','Your weather forecast will be “brrr” all year.','An ice cream will look at you and feel warm.'],
+['You will say “Do you know who I am?” and they will ask for your ID','Your gang will leave you when the bill arrives','You will give one scary look and someone will ask if you’re sleepy','The don’s biggest enemy in 2027 will be a low phone battery','You will plan a secret mission: finding your lost earphones','Police of 11 countries won’t catch you, but your mom will'],
+['Your sunglasses will fog up at your coolest moment.','You will wave back at someone who was waving behind you.','Your hairstyle will have its own mood swings.','You will trip, then pretend it was a dance step.'],
+['You will rehearse “present sir” and still whisper it.','A 10 minute call will be your cardio for the year.','Your group chat reply will arrive after the plan is over.','You will nod so well that people call you a great speaker.']
+].forEach((m,i)=>pools[i].push(...m));
+pools.push(['Your sin will be forgiven, your cos will not','You will face a problem at 90° and become undefined','Your mood will go up and down like a sine wave','Someone will ask for your value at 45°. Charge them a treat','You will prove LHS = RHS by simply staring at it','You will go on a tangent and never return']);
+for(let i=0;i<18;i++){const e=document.createElement('span');e.className='party';e.textContent=['🥳','🎉','🎊','🎈'][i%4];e.setAttribute('aria-hidden','true');e.style.cssText=`left:${i*37%95}%;font-size:${22+i%3*10}px;animation-duration:${7+i%5*2}s;animation-delay:-${i*1.3}s`;document.body.append(e)}
+const say=(id,t)=>{const e=$(id);e.textContent=t;e.classList.remove('show');void e.offsetWidth;e.classList.add('show')};
+const nick=friends.map(f=>f[0]);
+['Saransh','Ridhima','Chhavi','Charvi','Kunal jena','Raghav','Tanisha'].forEach((n,i)=>friends[i][0]=n);
+function rain(t){document.querySelectorAll('.drop').forEach(e=>e.remove());for(let i=0;i<14;i++){const e=document.createElement('span');e.className='drop';e.textContent=t;e.setAttribute('aria-hidden','true');e.style.cssText=`left:${i*29%70}%;animation-delay:${i*.15}s;animation-duration:${2.5+i%4*.5}s;color:${['#ffc83d','#ff6fa5','#4fe0c4'][i%3]}`;document.body.append(e)}}
+let me,last=-1;
+friends.forEach((f,i)=>{const b=document.createElement('button');b.className='name';b.textContent=f[0];b.style.animationDelay=i*.2+'s,'+i*.3+'s';
+b.onclick=()=>{me=f;document.querySelectorAll('.name').forEach(n=>n.classList.toggle('on',n===b));$('mine').hidden=false;say('hi','Hey '+f[0]+'!');$('gift').textContent='🎁';say('msg','Tap the box');say('fort','Tap to crack it');say('award','Tap to reveal');go(1);burst();rain(nick[i])};$('names').append(b)});
+$('gift').onclick=()=>{$('gift').textContent='💌';say('msg',me[1]);burst()};
+$('cookie').onclick=()=>{let n;const pool=pools[friends.indexOf(me)];do n=Math.random()*pool.length|0;while(n===last);last=n;say('fort',pool[n]+' 😂🤣')};
+$('trophy').onclick=()=>{const a=me[2];say('award',Array.isArray(a)?a[Math.random()*a.length|0]:a);burst()};
+wishes.forEach(w=>{const s=document.createElement('button');s.className='star';s.textContent='★';s.setAttribute('aria-label','Open a wish');s.onclick=()=>say('wish',w);$('jar').append(s)});
+const secs=[...document.querySelectorAll('section')];let at=0;
+function go(n){at=n;$('home').hidden=n>0;secs.forEach((e,i)=>e.hidden=!(i===n-1||(n===4&&i===4)));$('nav').hidden=n===0;$('next').hidden=n===4;document.querySelectorAll('.drop').forEach(e=>e.hidden=n===0||n===4);scrollTo(0,0)}
+$('back').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);go(0);
+const c=$('c'),x=c.getContext('2d');let p=[],run=false;
+function burst(){c.width=innerWidth;c.height=innerHeight;const cx=Math.random()*c.width,cy=c.height*(.2+Math.random()*.4),col=['#ffc83d','#ff6fa5','#4fe0c4'];
+for(let i=0;i<70;i++){const a=Math.random()*6.28,v=1+Math.random()*5;p.push({x:cx,y:cy,u:Math.cos(a)*v,v:Math.sin(a)*v,l:60,c:col[i%3]})}
+if(!run){run=true;tick()}}
+function tick(){x.clearRect(0,0,c.width,c.height);p=p.filter(q=>q.l-->0);p.forEach(q=>{q.x+=q.u;q.y+=q.v;q.v+=.07;x.globalAlpha=q.l/60;x.fillStyle=q.c;x.fillRect(q.x,q.y,5,5)});if(p.length)requestAnimationFrame(tick);else run=false}
+burst();setTimeout(burst,500);setTimeout(burst,1100);
+</script>
+</body></html>
